@@ -80,6 +80,7 @@ export const X_ATTACK_UP_OPTIONS = [1.0, 1.1, 1.2];
 // Shell settings
 export const SHELL_TYPES = ["Normal", "Long", "Wide"];
 export const SHELL_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+export const SHELL_COUNT_MAX = [8, 5, 4]; // Hiden (+1 Long/Wide, +2 Normal), Load Up (+1)
 
 // Taken from https://web.archive.org/web/20191009194248/http://bake2sa.blog.fc2.com/blog-entry-14.html
 // Verified via memory inspection (n = shell level - 1)

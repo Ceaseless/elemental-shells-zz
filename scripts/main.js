@@ -1,7 +1,7 @@
 import { calculateElementalValues, calculateFinalHitDamage, getPerShellDamage } from "./calc.js";
 import {
   ALL_ELEMENTS, COMBOS, SINGLES, MULTIPLIERS, X_ATTACK_UP_OPTIONS,
-  SHELL_TYPES, SHELL_LEVELS, getShellMod, getPenalty,
+  SHELL_TYPES, SHELL_LEVELS, SHELL_COUNT_MAX, getShellMod, getPenalty,
 } from "../data/data.js";
 
 // querySelector snippet
@@ -184,7 +184,15 @@ function populateControls() {
   }
 }
 
+function updateShellCountMax() {
+  const max = SHELL_COUNT_MAX[SHELL_TYPES.indexOf(shellTypeSel.value)];
+  shellCount.max = String(max);
+  if (parseNonNegative(shellCount, true) > max) shellCount.value = String(max);
+  return max;
+}
+
 function update() {
+  const maxShells = updateShellCountMax();
   const element = getCurrentElement();
   const xAttackUp = {};
   for (const comp of Object.keys(element.components)) {
@@ -216,7 +224,7 @@ function update() {
   for (const comp of Object.keys(element.components)) hitzones[comp] = parseNonNegative($(`hz-${comp}`));
   const applyQuickReload = fullBurstBox.checked ? false : quickReloadBox.checked;
   const damageValues = calculateFinalHitDamage(eleValues.components, applyQuickReload, hitzones, parseNonNegative(defenseEl));
-  const perShellDamage = getPerShellDamage(damageValues, parseNonNegative(shellCount, true));
+  const perShellDamage = getPerShellDamage(damageValues, Math.min(parseNonNegative(shellCount, true), maxShells));
   renderElementalValues(eleValues);
   renderDamageResults(damageValues, perShellDamage);
 }
